@@ -1,0 +1,37 @@
+# Builds KidKeyboardLock.exe from source and publishes a GitHub release
+# whenever a version tag (e.g. v1.0.0) is pushed.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MinGW-w64
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Package
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          cd build
+          zip -9 "KidKeyboardLock-${ver}.zip" KidKeyboardLock.exe
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "build/KidKeyboardLock-${ver}.zip" \
+            --title "Kid Keyboard Lock ${ver}" \
+            --notes-file .github/release-notes.md
