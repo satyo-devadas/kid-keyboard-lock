@@ -48,7 +48,7 @@ Also:
 
 ## Privacy
 
-The app collects nothing, stores nothing, and never connects to the internet. It only watches keys and clicks in order to block them, and only while blocking is on.
+The app collects nothing, stores nothing, and never connects to the internet. It only watches keys and clicks in order to block them, and only while blocking is on. See the full [privacy policy](PRIVACY.md).
 
 ## Building from source
 
